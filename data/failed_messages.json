@@ -1,0 +1,10 @@
+[
+  {"message_id": "MSG-1001", "queue": "sits-to-crm", "error_code": "HTTP_503", "error_message": "CRM API unavailable", "retry_count": 1, "failed_at": "2026-11-28T08:15:00Z", "correlation_id": "c-7f1a"},
+  {"message_id": "MSG-1002", "queue": "sits-to-crm", "error_code": "VALIDATION", "error_message": "Field 'email' missing", "retry_count": 0, "failed_at": "2026-11-28T08:16:30Z", "correlation_id": "c-7f1b"},
+  {"message_id": "MSG-1003", "queue": "itrent-to-learnupon", "error_code": "TIMEOUT", "error_message": "No response after 30s", "retry_count": 2, "failed_at": "2026-11-27T22:01:10Z", "correlation_id": "c-8a01"},
+  {"message_id": "MSG-1004", "queue": "itrent-to-learnupon", "error_code": "AUTH", "error_message": "401 Unauthorized: token expired", "retry_count": 3, "failed_at": "2026-11-28T06:45:00Z", "correlation_id": "c-8a02"},
+  {"message_id": "MSG-1005", "queue": "sits-to-crm", "error_code": "HTTP_503", "error_message": "CRM API unavailable", "retry_count": 3, "failed_at": "2026-11-28T08:20:00Z", "correlation_id": "c-7f1c"},
+  {"message_id": "MSG-1006", "queue": "banner-to-finance", "error_code": "DUPLICATE", "error_message": "Student ref already exists", "retry_count": 0, "failed_at": "2026-11-26T14:00:00Z", "correlation_id": "c-9b10"},
+  {"message_id": "MSG-1007", "queue": "banner-to-finance", "error_code": "TIMEOUT", "error_message": "No response after 30s", "retry_count": 0, "failed_at": "2026-11-28T09:05:00Z", "correlation_id": "c-9b11"},
+  {"message_id": "MSG-1008", "queue": "itrent-to-learnupon", "error_code": "VALIDATION", "error_message": "Unknown department code 'HR-99'", "retry_count": 1, "failed_at": "2026-11-28T07:30:00Z", "correlation_id": "c-8a03"}
+]
