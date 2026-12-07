@@ -1,10 +1,15 @@
 import json
 from pathlib import Path
+from collections import Counter
 
 from pydantic import ValidationError
 
 from models import FailedMessage
 
+
+def load_messages1(path: Path) -> list[dict]:
+    with path.open(encoding="utf-8") as f:
+        return json.load(f)
 
 def load_messages(path: Path) -> tuple[list[FailedMessage], list[dict]]:
     with path.open(encoding="utf-8") as f:
@@ -42,3 +47,18 @@ def load_messages(path: Path) -> tuple[list[FailedMessage], list[dict]]:
                 "problems": problems,
             })
     return valid, rejected
+
+def count_by_error(messages) -> dict[str, int]:
+    error_codes = (message.get("error_code", "UNKNOWN") for message in messages)
+    return dict(Counter(error_codes))
+def retryable(messages: list[FailedMessage]) -> list[str]:
+    transient_errors = {"HTTP_429", "HTTP_503", "TIMEOUT"}
+    retry_count = 3
+    return [m.message_id for m in messages if m.error_code in transient_errors and m.retry_count < 3]
+
+
+valid, rejected = load_messages(Path("data/failed2_messages.json"))
+messages = load_messages1(Path("data/failed2_messages.json"))
+print(count_by_error(messages))
+#print(messages)
+print(retryable(valid))
