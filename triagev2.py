@@ -55,10 +55,35 @@ def retryable(messages: list[FailedMessage]) -> list[str]:
     transient_errors = {"HTTP_429", "HTTP_503", "TIMEOUT"}
     retry_count = 3
     return [m.message_id for m in messages if m.error_code in transient_errors and m.retry_count < 3]
+def oldest_per_queue(messages: list[FailedMessage]) -> dict[str, str]:
+    # Step 1: group the messages by queue
+    by_queue: dict[str, list[FailedMessage]] = {}
+    for m in messages:
+        by_queue.setdefault(m.queue, []).append(m)
+    #return by_queue
+     #Step 2: find the oldest in each group
+    result = {}
+    for queue, queue_messages in by_queue.items():
+        oldest = min(queue_messages, key=lambda m: m.failed_at)
+        result[queue] = oldest.message_id
+    return result
 
+def summarise(valid: list[FailedMessage], rejected: list[dict]) -> dict:
+    return {
+        "valid": len(valid),
+        "rejected": len(rejected),
+        "by_error": count_by_error(valid),
+        "retryable": retryable(valid),
+        "oldest_per_queue": oldest_per_queue(valid),
+        "rejected_details": rejected,
+    }
 
 valid, rejected = load_messages(Path("data/failed2_messages.json"))
 messages = load_messages1(Path("data/failed2_messages.json"))
 print(count_by_error(messages))
 #print(messages)
 print(retryable(valid))
+print("oldest")
+print(oldest_per_queue(valid))
+print("summary")
+print(summarise(valid, rejected))
