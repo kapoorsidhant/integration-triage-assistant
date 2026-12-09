@@ -10,7 +10,8 @@ calls = {"count": 0}
 def fake_crm(request: httpx.Request) -> httpx.Response:
     calls["count"] += 1
     if calls["count"] <= 2:
-        return httpx.Response(503, json={"error": "CRM API unavailable"})
+        #return httpx.Response(503, json={"error": "CRM API unavailable"})
+        return httpx.Response(401, json={"error": "Unauthorized"})
     return httpx.Response(200, json={"status": "accepted", "id": "CRM-42"})
 
 
@@ -28,7 +29,7 @@ def post_with_retry(path: str, payload: dict, max_attempts: int = 4) -> dict:
     for attempt in range(1, max_attempts + 1):
         try:
             response = client.post(path, json=payload)
-            if response.status_code not in TRANSIENT:
+            if response.status_code not in TRANSIENT or response.status_code == 401:
                 response.raise_for_status()      # 4xx such as 400 or 401: fail now, no retry
                 return response.json()
             print(f"Attempt {attempt}: got {response.status_code}, will retry")
